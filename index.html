@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="낑깡의 탐방일지 · 서울/경기 맛집·카페 지도와 촬영 스팟">
+<meta property="og:title" content="낑깡의 탐방일지">
+<meta property="og:description" content="서울/경기 맛집·카페 지도와 촬영 스팟 모음">
+<meta property="og:type" content="website">
+<link rel="icon" href="profile.webp">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>낑깡의 탐방일지</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Black+Han+Sans&display=swap">
+<style>
+/* 레이아웃: 모바일 한 줄 링크트리. 커버 → 프로필 → 지역별 지도 버튼(펼치면 장소 목록) */
+:root {
+  color-scheme: dark;
+  --bg: #17130f;          /* 에스프레소 바탕 */
+  --surface: #241d17;
+  --line: #3a3027;
+  --fg: #f4ece2;
+  --muted: #b5a796;
+  --food: #6b2a20;        /* 맛집: 고추장 톤 */
+  --food-hi: #8a3a2c;
+  --cafe: #4a3524;        /* 카페: 원두 톤 */
+  --cafe-hi: #634731;
+  --spot: #24433f;        /* 촬영 스팟: 청록 */
+  --spot-hi: #315a54;
+  --accent: #f2b544;      /* 노른자 */
+  --display: "Black Han Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --body: "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--body);
+  font-size: 15px; line-height: 1.55; margin: 0;
+}
+.wrap {
+  max-width: 480px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+}
+
+/* 커버 */
+.cover {
+  position: relative; height: 260px; margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  background:
+    radial-gradient(circle at 22% 30%, #f2b54455 0 18%, transparent 19%),
+    radial-gradient(circle at 78% 70%, #8a3a2c88 0 24%, transparent 25%),
+    radial-gradient(circle at 60% 20%, #315a5488 0 12%, transparent 13%),
+    linear-gradient(160deg, #3b2a1d, #17130f);
+  background-size: cover; background-position: center 38%;
+  overflow: hidden;
+}
+.cover::after {
+  content: ""; position: absolute; inset: auto 0 0 0; height: 90px;
+  background: linear-gradient(transparent, var(--bg));
+}
+.cover-word {
+  position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%) rotate(-4deg);
+  font-family: var(--display); font-size: 64px; letter-spacing: 2px; white-space: nowrap;
+  color: transparent; -webkit-text-stroke: 1.5px #f4ece255;
+}
+.icon-btn {
+  position: absolute; top: 16px; width: 40px; height: 40px; border-radius: 50%;
+  background: #00000066; color: var(--fg); border: 0; display: grid; place-items: center;
+  cursor: pointer; z-index: 2;
+}
+.icon-btn.left { left: max(16px, env(safe-area-inset-left, 0px)); }
+.icon-btn.right { right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* 프로필 */
+.profile { text-align: center; display: grid; gap: 10px; justify-items: center; margin-top: -56px; position: relative; z-index: 1; }
+.avatar {
+  width: 104px; height: 104px; border-radius: 50%; border: 4px solid var(--bg);
+  background-color: var(--accent); display: grid; place-items: center;
+  font-family: var(--display); font-size: 36px; color: var(--bg);
+  background-size: 106%; background-position: center; background-repeat: no-repeat;
+}
+.name { font-family: var(--display); font-size: 26px; font-weight: 400; margin: 0; text-wrap: balance; }
+.handle { color: var(--muted); font-size: 14px; }
+.bio { margin: 0; font-size: 16px; white-space: pre-line; text-wrap: balance; }
+.collab {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 4px;
+  background: var(--surface); color: var(--fg); border: 1px solid var(--line);
+  border-radius: 999px; padding: 8px 16px; font: inherit; cursor: pointer;
+}
+.collab-box {
+  display: flex; gap: 8px; align-items: center; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 12px; padding: 8px 8px 8px 14px; max-width: 100%;
+}
+.collab-box span { user-select: all; overflow-wrap: anywhere; }
+.small-btn {
+  background: var(--accent); color: var(--bg); border: 0; border-radius: 8px;
+  padding: 6px 10px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap;
+}
+
+/* 지역 묶음 */
+.groups { display: grid; gap: 28px; margin-top: 30px; }
+.group-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+.group-title { font-family: var(--display); font-size: 18px; font-weight: 400; margin: 0; }
+.group-en { font-size: 11px; letter-spacing: .18em; color: var(--muted); }
+.list { display: grid; gap: 10px; }
+
+.card { border-radius: 16px; overflow: hidden; background: var(--food); }
+.card.cafe { background: var(--cafe); }
+.card.spot { background: var(--spot); }
+.card-btn {
+  width: 100%; border: 0; background: transparent; color: var(--fg); font: inherit; font-size: 16px;
+  padding: 17px 18px; display: flex; align-items: center; justify-content: center; gap: 8px;
+  cursor: pointer; position: relative; text-align: center;
+}
+.card-btn:hover { background: #ffffff10; }
+.card-btn .count {
+  position: absolute; right: 16px; font-size: 12px; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.card-btn .chev { transition: transform .2s; display: inline-block; }
+.card.open .chev { transform: rotate(180deg); }
+.card-body { padding: 0 12px 12px; display: grid; gap: 8px; }
+.open-map {
+  display: flex; justify-content: center; align-items: center; gap: 6px; text-decoration: none;
+  background: #00000040; color: var(--fg); border-radius: 12px; padding: 12px; font-size: 15px;
+}
+.open-map:hover { background: #00000066; }
+.place {
+  display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center;
+  background: #00000030; border-radius: 12px; padding: 10px 12px; text-decoration: none; color: var(--fg);
+}
+.place:hover { background: #00000055; }
+.place-name { font-size: 15px; min-width: 0; }
+.place-meta { grid-column: 1; font-size: 12.5px; color: var(--muted); min-width: 0; }
+.place-go { grid-row: 1 / span 2; grid-column: 2; font-size: 12px; color: var(--accent); white-space: nowrap; }
+.empty { text-align: center; color: var(--muted); font-size: 13.5px; padding: 14px; background: #00000030; border-radius: 12px; }
+.tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 6px; background: #ffffff1a; margin-left: 4px; vertical-align: 1px; }
+
+footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 36px; display: grid; gap: 4px; }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+  background: var(--fg); color: var(--bg); padding: 8px 14px; border-radius: 999px; font-size: 13px;
+}
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .card-btn .chev { transition: none; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="cover" id="cover">
+    <button class="icon-btn left" id="shareBtn" aria-label="링크 복사">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+    </button>
+    <div class="cover-word" id="coverWord">MATJIP</div>
+  </div>
+
+  <section class="profile">
+    <div class="avatar" id="avatar"></div>
+    <h1 class="name" id="name"></h1>
+    <div class="handle" id="handle"></div>
+    <p class="bio" id="bio"></p>
+    <button class="collab" id="collabBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      협업 제안
+    </button>
+    <div class="collab-box" id="collabBox" hidden>
+      <span id="email"></span>
+      <button class="small-btn" id="copyEmail">복사</button>
+    </div>
+  </section>
+
+  <div class="groups" id="groups"></div>
+
+  <footer>
+    <div id="footNote"></div>
+    <div>지도 링크는 네이버 지도로 열려요</div>
+  </footer>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* =========================================================
+   ✏️ 여기만 고치면 돼요
+   - mapUrl: 네이버 지도 '저장 리스트' 공유 링크를 붙여넣으면
+     버튼에 "지도에서 전체 보기"가 생겨요. 비워두면 안 보여요.
+   - places: 장소 목록. link를 비워두면 이름으로 네이버 지도 검색.
+   - type: food(맛집) / cafe(카페) / spot(촬영 스팟) → 버튼 색
+   ========================================================= */
+const PROFILE = {
+  name: "낑깡의 탐방일지",
+  handle: "@99ing99ang_nyamnyam",
+  bio: "맛집 카페 탐방일지",
+  email: "jeef120@naver.com",
+  avatarText: "낑",
+  avatarImage: "profile.webp",   // 프로필 사진 파일
+  coverImage: "cover.webp",      // 커버(배너) 사진 파일
+  coverWord: "MATJIP",
+  footNote: "업데이트 2026.11"
+};
+
+const GROUPS = [
+  {
+    title: "서울", en: "SEOUL",
+    items: [
+      {
+        label: "서울 맛집 지도", emoji: "🍜", type: "food", mapUrl: "https://naver.me/G6Rs38eN",
+        places: [
+          // { name: "가게 이름", area: "동네", memo: "한 줄 메모", tag: "한식" },
+        ]
+      },
+      {
+        label: "서울 카페 지도", emoji: "☕", type: "cafe", mapUrl: "https://naver.me/IMZIkhRf",
+        places: []
+      }
+    ]
+  },
+  {
+    title: "경기", en: "GYEONGGI",
+    items: [
+      {
+        label: "경기 맛집 지도", emoji: "🍖", type: "food", mapUrl: "https://naver.me/50Bjxarp",
+        places: []
+      },
+      {
+        label: "경기 카페 지도", emoji: "🧁", type: "cafe", mapUrl: "https://naver.me/FQucCfvB",
+        places: []
+      }
+    ]
+  },
+  {
+    title: "촬영 스팟", en: "PHOTO SPOT",
+    items: [
+      {
+        label: "인생사진 찍는 곳", emoji: "📸", type: "spot", mapUrl: "https://naver.me/FFqBtNXQ",
+        places: []
+      }
+    ]
+  }
+];
+/* ========================================================= */
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast._t); toast._t = setTimeout(() => (t.hidden = true), 1600);
+}
+async function copy(text, done) {
+  try { await navigator.clipboard.writeText(text); toast(done); }
+  catch { toast("길게 눌러서 복사해 주세요"); }
+}
+
+// 프로필
+$("name").textContent = PROFILE.name;
+$("handle").textContent = PROFILE.handle;
+$("bio").textContent = PROFILE.bio;
+$("email").textContent = PROFILE.email;
+$("footNote").textContent = PROFILE.footNote;
+$("coverWord").textContent = PROFILE.coverWord;
+if (PROFILE.avatarImage) $("avatar").style.backgroundImage = `url("${PROFILE.avatarImage}")`;
+else $("avatar").textContent = PROFILE.avatarText;
+if (PROFILE.coverImage) { $("cover").style.backgroundImage = `url("${PROFILE.coverImage}")`; $("coverWord").hidden = true; }
+
+$("collabBtn").addEventListener("click", () => { $("collabBox").hidden = !$("collabBox").hidden; });
+$("copyEmail").addEventListener("click", () => copy(PROFILE.email, "이메일을 복사했어요"));
+$("shareBtn").addEventListener("click", () => copy(location.href.split("#")[0], "페이지 링크를 복사했어요"));
+
+// 카테고리
+const naverSearch = (q) => "https://map.naver.com/p/search/" + encodeURIComponent(q.replace(/^예시\)\s*/, ""));
+
+$("groups").innerHTML = GROUPS.map((g, gi) => `
+  <section>
+    <div class="group-head">
+      <h2 class="group-title">${esc(g.title)}</h2>
+      <span class="group-en">${esc(g.en)}</span>
+    </div>
+    <div class="list">
+      ${g.items.map((it, ii) => `
+        <div class="card ${esc(it.type)}" id="card-${gi}-${ii}">
+          <button class="card-btn" aria-expanded="false" aria-controls="body-${gi}-${ii}">
+            <span>${esc(it.emoji)} ${esc(it.label)}</span>
+            <span class="chev">▾</span>
+            <span class="count">${(it.places || []).length ? (it.places.length + "곳") : (it.mapUrl ? "지도 있음" : "준비 중")}</span>
+          </button>
+          <div class="card-body" id="body-${gi}-${ii}" hidden>
+            ${it.mapUrl ? `<a class="open-map" href="${esc(it.mapUrl)}" target="_blank" rel="noopener">🗺️ 지도에서 전체 보기</a>` : ""}
+            ${(it.places || []).map(p => `
+              <a class="place" href="${esc(p.link || naverSearch(p.name))}" target="_blank" rel="noopener">
+                <span class="place-name">${esc(p.name)}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ""}</span>
+                <span class="place-meta">${esc([p.area, p.memo].filter(Boolean).join(" · "))}</span>
+                <span class="place-go">지도 ›</span>
+              </a>`).join("")}
+            ${!(it.places || []).length && !it.mapUrl ? `<div class="empty">탐방 중이에요. 곧 채워질 예정! 🍊</div>` : ""}
+          </div>
+        </div>`).join("")}
+    </div>
+  </section>`).join("");
+
+document.querySelectorAll(".card-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const card = btn.parentElement, body = card.querySelector(".card-body");
+    const open = body.hidden;
+    body.hidden = !open; card.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open));
+  });
+});
+// 첫 번째 카테고리는 펼친 상태로 시작
+document.querySelector(".card-btn")?.click();
+</script>
+
+</body>
+</html>
