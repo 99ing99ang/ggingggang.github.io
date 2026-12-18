@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="낑깡의 탐방일지 · 전국 맛집·카페 지도와 촬영 스팟">
+<meta name="description" content="낑깡의 탐방일지 · 전국 맛집·카페·술집 지도와 촬영 스팟">
 <meta property="og:title" content="낑깡의 탐방일지">
-<meta property="og:description" content="서울·경기·충청·강원·경상·전라·제주 맛집·카페 지도와 촬영 스팟 모음">
+<meta property="og:description" content="서울·경기·충청·강원·경상·전라·제주 맛집·카페·술집 지도와 촬영 스팟 모음">
 <meta property="og:type" content="website">
 <link rel="icon" href="profile.webp">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>낑깡의 탐방일지</title>
+<meta name="claude:search" content="인스타그램 프로필용 링크 모음 페이지. 지역별 맛집, 카페, 술집 지도와 촬영 스팟을 버튼으로 모아 두고, 누르면 네이버 지도 저장 리스트로 이동한다. 어두운 바탕에 캐릭터 배너와 둥근 카테고리 버튼이 있는 링크트리 스타일.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Black+Han+Sans&display=swap">
@@ -28,6 +29,7 @@
   --cafe-hi: #634731;
   --spot: #24433f;        /* 촬영 스팟: 청록 */
   --spot-hi: #315a54;
+  --bar: #3d2547;         /* 술집: 와인 톤 */
   --accent: #f2b544;      /* 노른자 */
   --display: "Black Han Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --body: "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -108,6 +110,7 @@ body {
 .card { border-radius: 16px; overflow: hidden; background: var(--food); }
 .card.cafe { background: var(--cafe); }
 .card.spot { background: var(--spot); }
+.card.bar { background: var(--bar); }
 .card-btn {
   width: 100%; border: 0; background: transparent; color: var(--fg); font: inherit; font-size: 16px;
   padding: 17px 18px; display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -214,7 +217,8 @@ const GROUPS = [
       {
         label: "서울 카페 지도", emoji: "☕", type: "cafe", mapUrl: "https://naver.me/IMZIkhRf",
         places: []
-      }
+      },
+      { label: "서울 술집 지도", emoji: "🍻", type: "bar", mapUrl: "https://naver.me/GahIuWiK", places: [] }
     ]
   },
   {
@@ -227,7 +231,8 @@ const GROUPS = [
       {
         label: "경기·충청 카페 지도", emoji: "🧁", type: "cafe", mapUrl: "https://naver.me/FQucCfvB",
         places: []
-      }
+      },
+      { label: "경기·충청 술집 지도", emoji: "🍶", type: "bar", mapUrl: "https://naver.me/Gjy0iNLy", places: [] }
     ]
   },
   {
